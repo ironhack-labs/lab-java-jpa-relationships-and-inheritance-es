@@ -1,0 +1,33 @@
+BONUS QUESTIONS
+
+1. List 3 tasks that can be performed with native SQL but are hard or impossible with JPQL.
+
+   a) Using database-specific functions and features, such as window functions
+      (ROW_NUMBER(), RANK(), LAG()), JSON operators, full-text search or PostgreSQL's
+      array and range types. JPQL only supports a small standard set of functions.
+
+   b) Writing recursive queries (WITH RECURSIVE) to walk hierarchies such as an
+      organization chart or a category tree. JPQL has no recursive queries.
+
+   c) Running set-based bulk operations and complex reports that JPQL cannot express,
+      for example UNION or INTERSECT queries, INSERT ... SELECT, upserts
+      (INSERT ... ON CONFLICT / ON DUPLICATE KEY UPDATE), or queries over tables that
+      are not mapped to any entity (such as a legacy table or a database view).
+
+2. Explain why you might prefer using native SQL over JPQL in real-world projects.
+
+   Native SQL is useful when performance or database features matter more than portability:
+
+   - Performance tuning: with native SQL you control the exact query, so you can use
+     optimizer hints, specific indexes and hand-tuned joins. This helps on heavy reports
+     and large data sets where the SQL that Hibernate generates is not efficient enough.
+   - Database-specific features: window functions, recursive queries, JSON columns and
+     other vendor functions are not available in JPQL.
+   - Existing assets: legacy schemas, views and stored procedures that have no entity
+     mapping can be queried directly, and existing SQL written by a DBA can be reused.
+   - Reporting: joins over many tables returning only a few columns are simpler as plain
+     SQL than as JPQL mapped to entities or DTOs.
+
+   The trade-offs are that native queries tie the code to one database engine, are not
+   checked at startup like JPQL, and bypass some of the entity mapping, so JPQL is still
+   the better default for simple, portable queries.
