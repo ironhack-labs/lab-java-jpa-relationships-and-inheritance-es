@@ -1,0 +1,11 @@
+package com.ironhack.jparelationships.repository;
+
+import com.ironhack.jparelationships.model.Division;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface DivisionRepository extends JpaRepository<Division, Long> {
+
+    List<Division> findByDistrict(String district);
+}
